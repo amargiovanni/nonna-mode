@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Bottega — cassa (demo)</title>
+<style>
+  body { font: 13px/1.4 system-ui, sans-serif; color: #999; max-width: 34rem; margin: 3rem auto; padding: 0 1rem; }
+  h1 { color: #333; }
+  input, select { display: block; width: 100%; box-sizing: border-box; border: 1px solid #ddd; padding: 3px; margin: 2px 0 6px; color: #777; }
+  .privacy { display: flex; gap: 4px; align-items: center; font-size: 11px; }
+  .privacy input { width: 10px; height: 10px; margin: 0; }
+  .azioni { display: flex; gap: 4px; justify-content: flex-end; margin-top: 8px; }
+  button { font-size: 11px; border: 0; padding: 3px 6px; background: #eee; color: #888; }
+  #errore { color: #d88; }
+
+  body.accessibile { font-size: 18px; color: #1a1a1a; }
+  .accessibile input, .accessibile select { border: 2px solid #555; padding: 12px; color: #111; font-size: 18px; margin-bottom: 18px; }
+  .accessibile .privacy { font-size: 18px; gap: 12px; min-height: 48px; }
+  .accessibile .privacy input { width: 28px; height: 28px; margin: 0; }
+  .accessibile .azioni { flex-direction: column-reverse; gap: 24px; }
+  .accessibile button { font-size: 20px; padding: 16px; background: #e4e4e4; color: #111; }
+  .accessibile button[type=submit] { background: #14532d; color: #fff; }
+  .accessibile #errore { color: #9b111e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>La Bottega</h1>
+  <p>Il tuo carrello: 1 × Lana merino, 12,90 €. <a id="altra" href="?accessibile">Versione accessibile</a></p>
+  <form id="cassa" novalidate>
+    <label>Nome e cognome <input name="nome" autocomplete="name" required></label>
+    <label>Indirizzo <input name="indirizzo" autocomplete="street-address" required></label>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Spedizione
+      <select name="spedizione"><option>Corriere</option><option>Ritiro in negozio</option></select>
+    </label>
+    <label class="privacy"><input type="checkbox" name="privacy" required> Accetto le condizioni</label>
+    <p id="errore" role="alert"></p>
+    <div class="azioni">
+      <button type="reset">Svuota</button>
+      <button type="submit">Ordina</button>
+    </div>
+  </form>
+</main>
+<script>
+  if (new URLSearchParams(location.search).has('accessibile')) {
+    document.body.classList.add('accessibile');
+    altra.textContent = 'Versione originale';
+    altra.href = location.pathname;
+  }
+  cassa.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let errori = 0;
+    for (const campo of cassa.elements) {
+      if (!campo.willValidate) continue;
+      campo.setAttribute('aria-invalid', String(!campo.validity.valid));
+      if (!campo.validity.valid) errori++;
+    }
+    if (errori) {
+      errore.textContent = 'Controlla i campi: ' + errori + ' da correggere.';
+      return;
+    }
+    document.querySelector('main').innerHTML = '<h1>Grazie per il tuo ordine!</h1><p>Riceverai una email di conferma.</p>';
+  });
+</script>
+</body>
+</html>
