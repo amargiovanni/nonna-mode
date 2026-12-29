@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Nonna Mode</title>
+<style>
+  body { width: 290px; margin: 0; padding: 14px; font: 14px/1.4 system-ui, sans-serif; color: #1d1226; background: #fff; }
+  h1 { font-size: 18px; margin: 0 0 10px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 10px; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+  label { display: block; padding: 3px 0; }
+  select, input[type=text], input[type=number] { font: inherit; padding: 3px 5px; }
+  input[type=text] { width: 100%; box-sizing: border-box; }
+  input[type=number] { width: 4em; }
+  button { font: inherit; font-weight: 600; width: 100%; padding: 9px; border: 0; border-radius: 6px; background: #6b2d8f; color: #fff; cursor: pointer; }
+  #ferma { background: #fff; color: #6b2d8f; border: 2px solid #6b2d8f; margin-top: 6px; }
+  #nota { min-height: 1.4em; margin: 8px 0 0; color: #a11; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>👵 Nonna Mode</h1>
+<form id="scelte">
+  <fieldset>
+    <legend>Condizioni</legend>
+    <label><input type="checkbox" name="vista"> Vista appannata</label>
+    <label><input type="checkbox" name="mano"> Mano che trema</label>
+    <label><input type="checkbox" name="rete"> Connessione lenta</label>
+    <label><input type="checkbox" name="zoom"> Zoom al 200%</label>
+    <label><input type="checkbox" name="pazienza"> Pazienza di <input type="number" name="secondi" min="3" max="120" aria-label="Secondi di pazienza"> secondi</label>
+  </fieldset>
+  <label>Intensità
+    <select name="intensita">
+      <option value="lieve">Lieve</option>
+      <option value="media">Media</option>
+      <option value="forte">Forte</option>
+    </select>
+  </label>
+  <label>Sfida
+    <select name="obiettivo">
+      <option value="modulo">Invia il modulo</option>
+      <option value="acquisto">Completa l’acquisto</option>
+    </select>
+  </label>
+  <label>Testo che segna il traguardo (facoltativo)
+    <input type="text" name="traguardo" placeholder="es. Prenotazione confermata">
+  </label>
+  <label><input type="checkbox" name="ricarica"> Ricarica la pagina all’avvio (con rete lenta)</label>
+  <button type="submit">Avvia la sfida</button>
+  <button type="button" id="ferma" hidden>Ferma</button>
+  <p id="nota" role="alert"></p>
+</form>
+<script src="rules.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
